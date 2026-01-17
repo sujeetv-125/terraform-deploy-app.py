@@ -7,8 +7,8 @@ variable "cidr" {
 }
 
 resource "aws_key_pair" "example" {
-  key_name = "lokey-uniquee"
-  public_key = file("~/.ssh/id_ed25519.pub")
+  key_name = "lokey-uniquee" #your unique key name
+  public_key = file("~/.ssh/id_ed25519.pub")  #create a ssh key using ssh key gen and then provide its path here
 }
 resource "aws_vpc" "myvpc" {
   cidr_block = var.cidr  
@@ -46,13 +46,7 @@ resource "aws_security_group" "webSg" {
   name = "web"
   vpc_id = aws_vpc.myvpc.id
 
-  ingress {
-    description = "HTTP from vpc"
-    from_port = 80
-    to_port = 80
-    protocol = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+  
   ingress {
     from_port   = 5000
     to_port     = 5000
