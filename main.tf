@@ -205,7 +205,7 @@ resource "aws_instance" "app" {
       "sudo apt-get install -y python3-venv",
       "python3 -m venv /home/ubuntu/venv",
       "/home/ubuntu/venv/bin/pip install --no-cache-dir flask",
-      "nohup /home/ubuntu/venv/bin/python /home/ubuntu/app.py > /home/ubuntu/flask.log 2>&1 &",
+      "PORT=${var.app_port} nohup /home/ubuntu/venv/bin/python /home/ubuntu/app.py > /home/ubuntu/flask.log 2>&1 &",
       "sleep 2"
     ]
   }
