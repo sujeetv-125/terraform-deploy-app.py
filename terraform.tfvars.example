@@ -1,0 +1,6 @@
+aws_region       = "us-east-1"
+ssh_allowed_cidr = "203.0.113.10/32" # Replace with your current public IP.
+app_allowed_cidr = "203.0.113.10/32" # Replace with your current public IP.
+key_name         = "flask-demo-key"
+public_key_path  = "~/.ssh/id_ed25519.pub"
+private_key_path = "~/.ssh/id_ed25519"
